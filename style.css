@@ -9,7 +9,7 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
-.logo span{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--band);color:var(--band-ink);font-size:15px}
+.logo .mk{width:32px;height:32px;flex:none}.logo .wm{height:26px;width:auto;margin-top:2px}.logo small{font-size:14px;font-weight:600;color:var(--sub);align-self:flex-end;margin:0 0 3px -4px}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--sub);font-size:15px;padding:10px 12px;border-radius:8px}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--soft)}
