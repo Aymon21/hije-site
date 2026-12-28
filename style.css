@@ -34,32 +34,35 @@ nav a:hover{color:var(--accent)}
 
 h2{font-size:clamp(30px,4.6vw,60px);line-height:1.16;letter-spacing:-.04em;font-weight:800}
 
-.game{position:relative;overflow:hidden;background:var(--night);color:#fff;min-height:min(94vh,900px);display:flex;align-items:center}
-.game .wrap{position:relative;width:100%;padding-top:88px;padding-bottom:180px}
-.art{overflow:visible;position:absolute;inset:0;width:100%;height:100%}
-.game h2{font-size:clamp(68px,12vw,176px);line-height:1;letter-spacing:-.06em}
+/* 게임 소개: 실제 게임 배경 위에 글과 시작 화면 */
+.game{position:relative;overflow:hidden;background:#070b26;color:#fff}
+.views{position:absolute;inset:0}
+.views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;image-rendering:pixelated;opacity:0;transition:opacity 1.2s}
+.views .on{opacity:1}
+.views::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(7 11 38/.9),rgb(7 11 38/.72) 42%,rgb(7 11 38/.1) 75%),linear-gradient(transparent 70%,#0b0a0a)}
+.game .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px clamp(32px,7vw,120px);padding-top:80px;padding-bottom:96px}
+.game h2{font-size:clamp(60px,10vw,148px);line-height:1;letter-spacing:-.06em}
+.game h2.long{font-size:clamp(46px,7.2vw,108px);letter-spacing:-.05em}
 .game h2 small{font-size:max(16px,.17em);font-weight:600;letter-spacing:-.02em;margin-left:.4em}
 .game .lead{font-size:clamp(17px,1.5vw,21px);max-width:25em;margin:28px 0 36px}
 .facts{display:flex;flex-wrap:wrap;gap:20px 40px;margin:0}
-.facts dt{font-size:15px;opacity:.75}.facts dd{margin:0;font-size:19px;font-weight:700}
-.moon-a{stop-color:var(--moon-a)}.moon-b{stop-color:var(--moon-b)}
-.halo-a{stop-color:var(--halo);stop-opacity:.5}.halo-b{stop-color:var(--halo);stop-opacity:0}
-.mist-a{stop-color:var(--mist);stop-opacity:.2}.mist-b{stop-color:var(--mist);stop-opacity:0}
-.rabbit{fill:var(--rabbit);color:var(--rabbit);opacity:.55}
-.pestle{animation:pound 1.6s ease-in-out infinite}
-@keyframes pound{0%,100%{transform:translateY(-7px)}45%,55%{transform:translateY(1px)}}
-.m1{fill:var(--m1)}.m2{fill:var(--m2)}.t1{fill:var(--fore1)}.t2,.rock,.monk{fill:var(--fore2)}
-.rim{fill:none;stroke:var(--rim);stroke-width:3;stroke-linecap:round;opacity:.7}
-.rib{fill:none;stroke:var(--fore2);stroke-width:5;stroke-linecap:round}
-.blade{fill:none;stroke:var(--fore2);stroke-width:8;stroke-linecap:round}.blade .edge{fill:var(--fore2);stroke:none}.blade .tassel{stroke-width:4}
-.drift{animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
-.flies circle{fill:var(--fly);opacity:0;animation:fly 9s ease-in-out infinite}
-@keyframes fly{30%,70%{opacity:1}100%{opacity:0;transform:translate(40px,-120px)}}
-@media(max-width:760px){
-  .game{display:block}
-  .game .wrap{padding-top:72px;padding-bottom:430px}
-  .art{top:auto;bottom:0;height:470px}
+.facts dt{font-size:15px;opacity:.8}.facts dd{margin:0;font-size:19px;font-weight:700}
+.picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:640px;margin-top:44px}
+.picks button{padding:0;border:0;background:none;border-radius:8px;overflow:hidden;opacity:.72;outline-offset:3px;transition:opacity .2s}
+.picks button:hover{opacity:1}
+.picks [aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px #ff5314}
+.picks img{display:block;width:100%;height:auto}
+.phone{position:relative;width:min(340px,76vw);aspect-ratio:9/16;border-radius:38px;overflow:hidden;background:#050a24;border:9px solid #0b0a0a;box-shadow:0 30px 70px rgb(0 0 0/.5)}
+.phone img{position:absolute;left:0;top:0;width:100%;height:auto}
+.phone .title{top:2%}
+.blink{opacity:0;animation:blink 5s step-end infinite}
+@keyframes blink{0%,92%{opacity:0}93%{opacity:1}96%{opacity:0}}
+@media(max-width:860px){
+  .game .wrap{grid-template-columns:minmax(0,1fr);padding-top:64px;padding-bottom:72px}
+  .views::after{background:linear-gradient(rgb(7 11 38/.78),rgb(7 11 38/.62) 60%,#0b0a0a)}
+  .views img{object-position:30% 0}
+  .phone{justify-self:center}
+  .picks{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 .contact{position:relative;overflow:hidden;background:var(--field);color:var(--field-ink)}
