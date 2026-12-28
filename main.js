@@ -32,26 +32,16 @@ const people = [
   'person-bamboolady', 'person-elder', 'person-fanman', 'person-general',
   'person-plumlady', 'person-skylady', 'person-swordsman', 'person-youngsword',
 ];
-// 몬스터와 보스
-const foes = [
-  'foe-assassin', 'foe-bandit', 'foe-bear', 'foe-beastking',
-  'foe-bloodlord', 'foe-bloodplum', 'foe-boar', 'foe-fanlord',
-  'foe-general', 'foe-ghostfire', 'foe-goldguard', 'foe-imugi',
-  'foe-jiangshi', 'foe-necro', 'foe-pirate', 'foe-poison',
-  'foe-redarmor', 'foe-rider', 'foe-saber', 'foe-snake',
-  'foe-spider', 'foe-swordghost', 'foe-tiger', 'foe-wolf',
-  'foe-wolfking',
-];
 // 기연 장면
 const fates = [
   'fate-beggar', 'fate-drunkard', 'fate-farewell', 'fate-healer',
   'fate-herbalist', 'fate-lake', 'fate-plum',
 ];
-const groups = [drawn, scenes, people, foes, fates];
-// 타일 자리: #이 있는 칸에만 그림이 나온다 (넓은 화면 20칸, 휴대폰 7칸)
+const groups = [drawn, scenes, people, fates];
+// 타일 자리: #이 있는 칸에만 그림이 나온다 (넓은 화면 16칸, 휴대폰 7칸)
 const maps = {
   hero: {
-    wide: Array(9).fill('..........##########'),
+    wide: Array(7).fill('........########'),
     narrow: [...Array(4).fill('.......'), ...Array(5).fill('#######')]
   },
   strip: { wide: ['################'], narrow: ['#######'] }
@@ -60,7 +50,7 @@ const all = [];
 
 function paint(tile, name) {
   tile.dataset.art = name;
-  tile.innerHTML = `<img src="tiles/${name}.webp" alt="" width="400" height="400">`;
+  tile.innerHTML = `<img src="tiles/${name}.webp?v=2" alt="" width="240" height="240">`;
 }
 function flip(tile) {
   if (tile.classList.contains('flip')) return;
