@@ -1,12 +1,15 @@
 /* 색은 모두 여기서 바꿉니다 */
 :root{
+  color-scheme:dark;
+  --bg:#10111a;--ink:#f4f2ee;--sub:#b4b3bd;--line:#343644;--soft:#1b1d29;
+  --accent:#8ea6ff;--link:#8ea6ff;
+  --mk-bg:#1440ff;--mk-dot:#ff5314;
+  --field:#0b0a0a;--field-ink:#fff;
+}
+:root[data-theme=light]{
   color-scheme:light;
   --bg:#fff;--ink:#0b0a0a;--sub:#4a4745;--line:#dedbd8;--soft:#f5f3f1;
-  --accent:#1440ff;--accent-ink:#fff;--link:#1440ff;
-  --mk-bg:#1440ff;--mk-dot:#ff5314;
-  --night:#0a1c7a;--moon-a:#ffb03a;--moon-b:#ff4a10;--halo:#ff5314;--rabbit:#d94a0c;
-  --m1:#1b3fe0;--m2:#1230ac;--mist:#7fa0ff;--fore1:#0b1a66;--fore2:#0b0a0a;--rim:#ffb27a;--fly:#ffd9a0;
-  --field:#0b0a0a;--field-ink:#fff;
+  --accent:#1440ff;--link:#1440ff;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
@@ -26,9 +29,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav{display:flex;gap:4px}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:16px;font-weight:600;border-radius:8px;white-space:nowrap}
 nav a:hover{color:var(--accent)}
+.theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink)}
+.theme:hover{color:var(--accent)}
+.theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme .moon,[data-theme=light] .theme .sun{display:none}
+[data-theme=light] .theme .moon{display:block}
 
-.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:18px;text-decoration:none;transition:background .2s,color .2s}
-.cta:hover{background:var(--ink);color:var(--bg)}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:#1440ff;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.cta:hover{background:#0b2fd0}
 .motion{min-height:44px;padding:0;border:0;background:none;color:var(--sub);font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .motion:hover{color:var(--ink)}
 
@@ -89,7 +97,7 @@ h2{font-size:clamp(30px,4.6vw,60px);line-height:1.16;letter-spacing:-.04em;font-
 .plate p{margin-top:calc(var(--u)*.16);font-size:max(16px,calc(var(--u)*.34));font-weight:600}
 @media(max-width:600px){.hero .tiles{--cols:7;grid-template-rows:repeat(10,calc(var(--w)/var(--cols)))}.plate{--u:11cqw;top:36%;transform:translateY(-50%)}.plate p{font-size:18px}}
 
-footer{padding:32px 0 48px;color:var(--sub);font-size:15px}
+footer{background:var(--bg);padding:32px 0 48px;color:var(--sub);font-size:15px}
 footer .wrap{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--ink)}
 
@@ -107,4 +115,4 @@ footer a{color:var(--ink)}
 .doc table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 16px}
 .doc th,.doc td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 .doc th{background:var(--soft)}
-@media(max-width:420px){nav a{padding:0 9px;font-size:15px}.logo small{display:none}}
+@media(max-width:420px){nav{gap:0}nav a{padding:0 8px;font-size:15px}.logo{gap:6px}header .wrap{gap:4px}.logo small{display:none}}
