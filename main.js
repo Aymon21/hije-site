@@ -18,7 +18,7 @@ const drawn = [
   'mark-ink', 'mark-ember', 'ridge-night', 'ridge-ember', 'ridge-paper',
   'ridge-ink',
 ];
-// 몽림 게임 배경
+// 게임 게임 배경
 const scenes = [
   'scene-blossomroad', 'scene-cloudfalls', 'scene-forestbridge', 'scene-forestpavilion',
   'scene-harbor', 'scene-lantern', 'scene-mistbridge', 'scene-mistpavilion',
@@ -27,7 +27,7 @@ const scenes = [
   'scene-sunsetgate', 'scene-sunsettemple', 'scene-templegate', 'scene-thunder',
   'scene-thunderpeak', 'scene-watchtower', 'scene-waterfall',
 ];
-// 몽림 인물을 타일 화풍으로 다시 그린 그림
+// 게임 인물을 타일 화풍으로 다시 그린 그림
 const people = [
   'person-bamboolady', 'person-elder', 'person-fanman', 'person-general',
   'person-plumlady', 'person-skylady', 'person-swordsman', 'person-youngsword',
