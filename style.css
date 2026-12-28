@@ -72,10 +72,10 @@ h2{font-size:clamp(30px,4.6vw,60px);line-height:1.16;letter-spacing:-.04em;font-
 
 /* 타일로 가득 채운 첫 화면 */
 .hero{position:relative;overflow:hidden;container-type:inline-size}
-.tiles{display:grid;width:100%;aspect-ratio:2;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
-.tiles button{border:0;padding:0;display:block;transition:transform .22s ease-in}
+.tiles{background:#0b0a0a;display:grid;width:100%;aspect-ratio:2;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.tiles button{border:0;padding:0;background:#0b0a0a;overflow:hidden;display:block;transition:transform .22s ease-in}
 .tiles button.flip{transform:scaleX(0)}
-.tiles svg{display:block;width:100%;height:100%}
+.tiles img{display:block;width:100%;height:100%;object-fit:cover}
 .contact .tiles{aspect-ratio:10}
 .plate{--cell:10cqw;position:absolute;z-index:1;left:var(--cell);top:var(--cell);width:calc(var(--cell)*4);height:calc(var(--cell)*3);background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 calc(var(--cell)*.45)}
 .plate h1{display:flex;align-items:flex-end;margin:0;font-size:calc(var(--cell)*.42);font-weight:700;letter-spacing:-.02em;line-height:1}
