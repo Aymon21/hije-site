@@ -32,10 +32,26 @@ const people = [
   'person-bamboolady', 'person-elder', 'person-fanman', 'person-general',
   'person-plumlady', 'person-skylady', 'person-swordsman', 'person-youngsword',
 ];
-// 타일 자리: #이 있는 칸에만 그림이 나온다 (넓은 화면 16칸, 휴대폰 7칸)
+// 몬스터와 보스
+const foes = [
+  'foe-assassin', 'foe-bandit', 'foe-bear', 'foe-beastking',
+  'foe-bloodlord', 'foe-bloodplum', 'foe-boar', 'foe-fanlord',
+  'foe-general', 'foe-ghostfire', 'foe-goldguard', 'foe-imugi',
+  'foe-jiangshi', 'foe-necro', 'foe-pirate', 'foe-poison',
+  'foe-redarmor', 'foe-rider', 'foe-saber', 'foe-snake',
+  'foe-spider', 'foe-swordghost', 'foe-tiger', 'foe-wolf',
+  'foe-wolfking',
+];
+// 기연 장면
+const fates = [
+  'fate-beggar', 'fate-drunkard', 'fate-farewell', 'fate-healer',
+  'fate-herbalist', 'fate-lake', 'fate-plum',
+];
+const groups = [drawn, scenes, people, foes, fates];
+// 타일 자리: #이 있는 칸에만 그림이 나온다 (넓은 화면 20칸, 휴대폰 7칸)
 const maps = {
   hero: {
-    wide: Array(7).fill('........########'),
+    wide: Array(9).fill('..........##########'),
     narrow: [...Array(4).fill('.......'), ...Array(5).fill('#######')]
   },
   strip: { wide: ['################'], narrow: ['#######'] }
@@ -53,29 +69,28 @@ function flip(tile) {
     if (!tile.isConnected) return;
     // 같은 묶음에 없는 그림 중에서 고른다
     const shown = new Set([...tile.parentNode.children].map(t => t.dataset.art));
-    const fresh = list => list.filter(name => !shown.has(name)), pick = Math.random();
-    let pool = fresh(pick < .5 ? scenes : pick < .62 ? people : drawn);
-    if (!pool.length) pool = fresh([...scenes, ...people, ...drawn]);
+    const pool = groups.flat().filter(name => !shown.has(name));
     paint(tile, pool[Math.floor(Math.random() * pool.length)]);
     tile.classList.remove('flip');
   }, 230);
 }
 const narrow = matchMedia('(max-width: 600px)');
-const subject = name => name.startsWith('scene-') ? name : name.split('-')[0];
+const subject = name => name.split('-')[0];
 function build(box) {
   const rows = maps[box.dataset.map][narrow.matches ? 'narrow' : 'wide'];
   const next = seeded(+box.dataset.seed || 5), mix = list => [...list].sort(() => next() - .5);
-  const decks = [mix(drawn), mix(scenes), mix(people)], placed = {};
+  const decks = groups.map(mix), left = deck => deck.length / groups[decks.indexOf(deck)].length, placed = {};
   box.replaceChildren();
   box.style.setProperty('--cols', rows[0].length);
   rows.forEach((row, y) => [...row].forEach((mark, x) => {
     if (mark !== '#') return;
-    // 두 칸에 한 칸은 게임 배경, 가끔 인물. 옆 칸과 같은 소재는 피한다
-    let deck = decks[(x + y) % 2 ? 1 : (x + y * 3) % 8 === 0 ? 2 : 0];
-    if (!deck.length) deck = decks.reduce((a, b) => b.length > a.length ? b : a);
+    // 옆 칸과 다른 묶음에서, 많이 남은 묶음부터 고른다. 같은 소재와 색도 피한다
     const beside = [placed[`${x - 1},${y}`], placed[`${x},${y - 1}`]].filter(Boolean);
-    const tone = name => name.split('-')[1];
-    let at = deck.findIndex(name => beside.every(b => subject(b) !== subject(name) && tone(b) !== tone(name)));
+    const group = name => groups.findIndex(list => list.includes(name)), tone = name => name.split('-')[1];
+    const order = decks.filter(deck => deck.length).sort((a, b) => left(b) - left(a));
+    const deck = order.find(deck => beside.every(b => group(b) !== decks.indexOf(deck)))
+      || order.find(deck => deck !== decks[group(beside[0])]) || order[0];
+    const at = deck.findIndex(name => beside.every(b => subject(b) !== subject(name) && tone(b) !== tone(name)));
     const name = placed[`${x},${y}`] = deck.splice(Math.max(at, 0), 1)[0];
     const tile = document.createElement('button');
     tile.type = 'button';

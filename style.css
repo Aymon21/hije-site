@@ -85,7 +85,7 @@ h2{font-size:clamp(30px,4.6vw,60px);line-height:1.16;letter-spacing:-.04em;font-
 .hero{position:relative;overflow:hidden;container-type:inline-size;background:var(--bg)}
 .tiles{display:grid;width:100%;grid-template-columns:repeat(var(--cols,16),minmax(0,1fr));grid-auto-rows:calc(100cqw/var(--cols,16))}
 /* 아주 넓은 창에서는 타일과 로고가 더 커지지 않게 막아 서로 겹치지 않는다 */
-.hero .tiles{--cols:16;--w:min(100cqw,1920px);width:var(--w);margin-left:auto;-webkit-mask-image:var(--fade);mask-image:var(--fade);--fade:linear-gradient(90deg,transparent 50%,rgb(0 0 0/.12) 56%,rgb(0 0 0/.45) 65%,rgb(0 0 0/.85) 75%,#000 82%);grid-template-rows:repeat(7,calc(var(--w)/var(--cols)))}
+.hero .tiles{--cols:20;--w:min(100cqw,1920px);width:var(--w);margin-left:auto;-webkit-mask-image:var(--fade);mask-image:var(--fade);--fade:linear-gradient(90deg,transparent 50%,rgb(0 0 0/.12) 56%,rgb(0 0 0/.45) 65%,rgb(0 0 0/.85) 75%,#000 82%);grid-template-rows:repeat(9,calc(var(--w)/var(--cols)))}
 .tiles button{border:0;padding:0;background:#0b0a0a;overflow:hidden;display:block;transition:transform .22s ease-in}
 .tiles button.flip{transform:scaleX(0)}
 .tiles img{display:block;width:100%;height:100%;object-fit:cover}
