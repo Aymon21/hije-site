@@ -27,19 +27,33 @@ const gameArt = [
   'scene-moontomb', 'scene-nightcastle', 'scene-rainygate', 'scene-sunsetgate', 'scene-sunsettemple',
   'scene-thunder', 'scene-waterfall',
 ];
-// 처음 배치 (왼쪽 위부터)
-const plan = [
-  'whale-paper', 'wave-ink', 'hero-youngsword', 'ridge-night', 'scene-waterfall',
-  'mark-ember', 'pine-paper', 'ship-ember', 'scene-moontomb', 'bamboo-paper',
-  'hero-fanman', 'sword-paper', 'ridge-paper', 'ridge-ink', 'bamboo-night',
-  'scene-rainygate', 'crane-ink', 'knight-night', 'ship-ink', 'scene-sunsetgate',
-  'mark-ink', 'plum-ember', 'fan-night', 'wave-ember', 'sword-night',
-  'warrior-ember', 'hero-elder', 'crane-ember', 'scene-thunder', 'pine-night',
-  'hero-plumlady', 'rabbit-ink', 'whale-night', 'pavilion-night', 'pavilion-paper',
-  'hero-swordsman', 'plum-ink', 'scene-nightcastle', 'planet-paper', 'scene-sunsettemple',
-  'scene-harbor', 'ridge-ember', 'hero-general', 'hero-bamboolady', 'scene-lantern',
-  'rabbit-ember', 'warrior-ink', 'knight-paper', 'hero-skylady', 'gourd-ink',
-];
+// 타일 자리: #이 있는 칸에만 그림이 나온다 (넓은 화면 16칸, 휴대폰 7칸)
+const maps = {
+  hero: {
+    wide: [
+      '............####',
+      '.........#.#####',
+      '..........######',
+      '.........#.#####',
+      '...........##.##',
+      '..........#.####',
+      '.............##.',
+    ],
+    narrow: [
+      '......#',
+      '....###',
+      '.......',
+      '.......',
+      '.......',
+      '...#.##',
+      '..#####',
+      '.####.#',
+      '#.#####',
+      '...##.#',
+    ]
+  },
+  strip: { wide: ['################'], narrow: ['#######'] }
+};
 const all = [];
 
 function paint(tile, name) {
@@ -57,19 +71,41 @@ function flip(tile) {
     tile.classList.remove('flip');
   }, 230);
 }
-document.querySelectorAll('.tiles').forEach(box => {
-  for (let i = 0; i < +box.dataset.count; i++) {
+const narrow = matchMedia('(max-width: 600px)');
+const subject = name => name.split('-')[0] + (gameArt.includes(name) ? name : '');
+function build(box) {
+  const rows = maps[box.dataset.map][narrow.matches ? 'narrow' : 'wide'];
+  const next = seeded(+box.dataset.seed || 5), mix = list => [...list].sort(() => next() - .5);
+  const decks = [mix(drawn), mix(gameArt)], placed = {};
+  box.replaceChildren();
+  box.style.setProperty('--cols', rows[0].length);
+  rows.forEach((row, y) => [...row].forEach((mark, x) => {
+    if (mark !== '#') return;
+    // 세 칸에 한 칸은 게임 이미지, 옆 칸과 같은 소재는 피한다
+    const deck = decks[(x + y * 2) % 3 === 0 && decks[1].length ? 1 : 0];
+    if (!deck.length) deck.push(...mix(drawn));
+    const beside = [placed[`${x - 1},${y}`], placed[`${x},${y - 1}`]].filter(Boolean);
+    const tone = name => name.split('-')[1];
+    let at = deck.findIndex(name => beside.every(b => subject(b) !== subject(name) && tone(b) !== tone(name)));
+    const name = placed[`${x},${y}`] = deck.splice(Math.max(at, 0), 1)[0];
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.tabIndex = -1;
-    paint(tile, plan[(i * (+box.dataset.step || 1)) % plan.length]);
+    tile.style.gridArea = `${y + 1} / ${x + 1}`;
+    paint(tile, name);
     tile.addEventListener('click', () => flip(tile));
     tile.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') flip(tile); });
     box.append(tile);
     all.push(tile);
-  }
-});
-setInterval(() => { if (!still && !document.hidden) flip(all[Math.floor(Math.random() * all.length)]); }, 700);
+  }));
+}
+function buildAll() {
+  all.length = 0;
+  document.querySelectorAll('.tiles').forEach(build);
+}
+narrow.addEventListener('change', buildAll);
+buildAll();
+setInterval(() => { if (!still && !document.hidden) flip(all[Math.floor(Math.random() * all.length)]); }, 1100);
 
 // 몽림 숲
 function pine(x, y, height) {
